@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=David+Libre:wght@400;500;700&display=swap');
+
+:root {
+  --torah-gold: #D4AF37;
+  --torah-gold-light: #E8C547;
+  --torah-navy: #1e3a5f;
+  --torah-navy-dark: #142840;
+  --torah-cream: #f5f0e6;
+  --torah-parchment: #f8f4e8;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--torah-cream);
+  color: #1f2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Components */
+@layer components {
+  /* Hero gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #D4AF37 0%, #E8C547 50%, #D4AF37 100%);
+  }
+
+  /* Glass morphism cards */
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md rounded-2xl shadow-soft;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .glass-card-dark {
+    @apply bg-torah-navy/90 backdrop-blur-md rounded-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Premium buttons */
+  .btn-primary {
+    @apply px-6 py-3 bg-torah-gold text-white font-semibold rounded-xl;
+    @apply shadow-gold hover:shadow-gold-lg hover:bg-torah-gold-light;
+    @apply transition-all duration-300 ease-out;
+    @apply active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-torah-navy font-semibold rounded-xl;
+    @apply shadow-soft hover:shadow-soft-lg;
+    @apply transition-all duration-300 ease-out;
+    @apply active:scale-[0.98];
+    border: 2px solid transparent;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--torah-gold);
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-torah-navy font-medium rounded-lg;
+    @apply hover:bg-torah-navy/5 transition-colors duration-200;
+  }
+
+  /* Shiur cards */
+  .shiur-card {
+    @apply relative bg-white rounded-2xl p-5 shadow-soft;
+    @apply hover:shadow-soft-lg hover:-translate-y-1;
+    @apply transition-all duration-300 ease-out;
+    @apply border border-gray-100;
+  }
+
+  .shiur-card::before {
+    content: '';
+    @apply absolute left-0 top-0 bottom-0 w-1 rounded-l-2xl;
+    @apply bg-gradient-to-b from-torah-gold to-torah-gold-dark;
+    @apply opacity-0 transition-opacity duration-300;
+  }
+
+  .shiur-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .shiur-card-transcribed {
+    @apply border-accent-emerald/30 bg-gradient-to-br from-white to-emerald-50/50;
+  }
+
+  .shiur-card-transcribed::before {
+    @apply bg-gradient-to-b from-accent-emerald to-accent-emerald-light;
+    @apply opacity-100;
+  }
+
+  /* Series cards */
+  .series-card {
+    @apply relative overflow-hidden rounded-2xl;
+    @apply bg-gradient-to-br from-torah-navy to-torah-navy-dark;
+    @apply shadow-soft hover:shadow-soft-lg;
+    @apply transition-all duration-300 ease-out;
+    @apply hover:-translate-y-1;
+  }
+
+  .series-card::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0) 100%);
+  }
+
+  .series-card:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Category badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    @apply transition-all duration-200;
+  }
+
+  .badge-gold {
+    @apply bg-torah-gold/10 text-torah-gold-dark;
+  }
+
+  .badge-navy {
+    @apply bg-torah-navy/10 text-torah-navy;
+  }
+
+  .badge-emerald {
+    @apply bg-accent-emerald/10 text-accent-emerald;
+  }
+
+  .badge-outline {
+    @apply bg-transparent border border-current;
+  }
+
+  /* Search input */
+  .search-input {
+    @apply w-full px-6 py-4 pr-14 rounded-2xl;
+    @apply bg-white shadow-soft-lg;
+    @apply text-gray-900 placeholder-gray-400;
+    @apply border-2 border-transparent;
+    @apply focus:outline-none focus:border-torah-gold focus:shadow-gold;
+    @apply transition-all duration-300;
+  }
+
+  .search-btn {
+    @apply absolute right-2 top-1/2 -translate-y-1/2;
+    @apply p-3 rounded-xl bg-torah-gold text-white;
+    @apply hover:bg-torah-gold-light shadow-gold;
+    @apply transition-all duration-300;
+    @apply active:scale-95;
+  }
+
+  /* Stat cards */
+  .stat-card {
+    @apply flex flex-col items-center justify-center p-6;
+    @apply bg-white/10 backdrop-blur-sm rounded-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    @apply transition-all duration-300 hover:bg-white/15;
+  }
+
+  .stat-number {
+    @apply text-4xl md:text-5xl font-bold;
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #D4AF37 0%, #E8C547 100%);
+  }
+
+  .stat-label {
+    @apply text-sm text-gray-300 mt-2 font-medium;
+  }
+
+  /* Play button */
+  .play-btn {
+    @apply flex-shrink-0 w-12 h-12 rounded-full;
+    @apply flex items-center justify-center;
+    @apply bg-gradient-to-br from-torah-gold to-torah-gold-dark;
+    @apply text-white shadow-gold;
+    @apply hover:shadow-gold-lg hover:scale-105;
+    @apply transition-all duration-300;
+    @apply active:scale-95;
+  }
+
+  /* Section headers */
+  .section-header {
+    @apply flex items-center gap-3 mb-8;
+  }
+
+  .section-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-torah-navy;
+  }
+
+  /* Category buttons */
+  .category-btn {
+    @apply flex flex-col items-center justify-center p-6 rounded-2xl;
+    @apply bg-white shadow-soft hover:shadow-soft-lg;
+    @apply transition-all duration-300;
+    @apply hover:-translate-y-1;
+    @apply border border-gray-100;
+  }
+
+  .category-btn:hover .category-icon {
+    @apply text-torah-gold scale-110;
+  }
+
+  .category-icon {
+    @apply w-12 h-12 mb-3 text-torah-navy transition-all duration-300;
+  }
+
+  /* Floating action menu */
+  .fab {
+    @apply fixed bottom-6 right-6 z-50;
+    @apply w-14 h-14 rounded-full;
+    @apply bg-torah-gold text-white;
+    @apply shadow-gold-lg hover:shadow-gold;
+    @apply flex items-center justify-center;
+    @apply transition-all duration-300;
+    @apply hover:scale-110 active:scale-95;
+  }
+}
+
+/* Audio Player Styles */
+.audio-player {
+  @apply glass-card p-4;
+}
+
+.audio-progress {
+  @apply h-2 bg-gray-200 rounded-full cursor-pointer overflow-hidden;
+}
+
+.audio-progress-fill {
+  @apply h-full bg-gradient-to-r from-torah-gold to-torah-gold-light rounded-full;
+  @apply transition-all duration-150;
+}
+
+/* Transcript Styles */
+.transcript {
+  @apply leading-relaxed text-gray-700;
+}
+
+.transcript-segment {
+  @apply p-3 rounded-lg hover:bg-torah-cream cursor-pointer transition-colors duration-200;
+}
+
+.transcript-segment.active {
+  @apply bg-torah-gold/10 border-l-4 border-torah-gold;
+}
+
+/* Hebrew Text */
+.hebrew {
+  font-family: 'David Libre', serif;
+  direction: rtl;
+}
+
+/* Loading States */
+.skeleton {
+  @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200;
+  @apply animate-pulse rounded-lg;
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Selection */
+::selection {
+  @apply bg-torah-gold/30;
+}
+
+/* Focus visible */
+:focus-visible {
+  @apply outline-none ring-2 ring-torah-gold ring-offset-2;
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .shiur-card {
+    @apply p-4;
+  }
+
+  .stat-number {
+    @apply text-3xl;
+  }
+
+  .search-input {
+    @apply text-base py-3 px-4;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .shiur-card {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+}
